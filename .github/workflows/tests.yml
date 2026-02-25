@@ -31,18 +31,7 @@ jobs:
     
     - name: Run tests with coverage
       run: |
-        pytest --cov=app --cov-report=term-missing --cov-report=xml --cov-report=html --cov-fail-under=100
-    
-    - name: Upload coverage reports to Codecov
-      if: matrix.python-version == '3.12'
-      uses: codecov/codecov-action@v4
-      with:
-        file: ./coverage.xml
-        flags: unittests
-        name: codecov-umbrella
-        fail_ci_if_error: true
-      env:
-        CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
+        pytest --cov=app --cov-report=term-missing --cov-report=html --cov-fail-under=100
     
     - name: Upload coverage HTML report
       if: matrix.python-version == '3.12'
